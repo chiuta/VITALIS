@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.4 — 2026-11-29
+
+- Accesibilitate: se adaugă modulul comun de confort `ux` din fff-kit (ținte tactile de cel puțin 44 px pe ecrane tactile, câmpuri de text de cel puțin 16 px ca iOS să nu mărească pagina la focus, fără întârzierea de 300 ms la atingere, stare de apăsare vizibilă, derulare lină care respectă „mișcare redusă”, tasta `/` duce în câmpul de căutare). Nicio modificare a conținutului. Se oprește cu `?noux=1`.
+
 ## 1.1.3 — 2026-11-20
 
 - fff-kit 1.8.1: când `localStorage`/`sessionStorage` aruncă sau lipsesc (cookie-uri și date de site blocate, WebView fără stocare, `<iframe sandbox>`), kitul pune în loc o stocare în memorie, iar pagina pornește în loc să se oprească; datele nu se păstrează după închiderea paginii

@@ -64,6 +64,15 @@ async function open(w = 1100) {
   check("360 px: fără defilare orizontală a paginii", await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
   await ctx.close();
 }
+{ // modulul ux (accesibilitate): activ la pornire; pe ecran tactil controalele vizibile au cel puțin 44 px
+  const ctx = await b.newContext({viewport: {width: 390, height: 800}, hasTouch: true, isMobile: true, serviceWorkers: "block"});
+  await ctx.route(/^https?:/, (r) => r.abort());
+  const p = await ctx.newPage(); await p.goto(FILE); await p.waitForTimeout(1200);
+  check("fff-kit: modulul ux este activ", await p.evaluate(() => !!(window.FFF && window.FFF.ux)));
+  const small = await p.evaluate(() => [...document.querySelectorAll("button,select,input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range])")].filter((e) => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.visibility !== "hidden" && r.height < 43.5 && !e.closest("[data-fff-nosz]"); }).length);
+  check("ecran tactil: controalele vizibile au înălțimea ≥ 44 px (ux)", small === 0, small);
+  await ctx.close();
+}
 check("fără cereri de rețea externă la pornire (blocate)", net.filter((u) => !/^data:|^blob:/.test(u)).length === 0 || false, net.slice(0, 5));
 check("fără erori JS / de consolă", errs.length === 0, errs.slice(0, 5));
 await b.close();
