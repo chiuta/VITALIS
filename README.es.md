@@ -37,7 +37,7 @@ Abre index.html en cualquier navegador o usa la aplicación en línea e instála
 
 ## Licencia
 
-MIT © Alexandru-Ionuț Chiuță (Alexio)
+Apache-2.0 © Alexandru-Ionuț Chiuță (Alexio)
 
 ## Apoyar
 

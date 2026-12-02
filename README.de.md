@@ -37,7 +37,7 @@ Nur zu Bildungszwecken, keine medizinische Beratung. Sprich mit deiner Ärztin o
 
 ## Lizenz
 
-MIT © Alexandru-Ionuț Chiuță (Alexio)
+Apache-2.0 © Alexandru-Ionuț Chiuță (Alexio)
 
 ## Unterstützen
 

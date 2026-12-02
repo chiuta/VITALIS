@@ -37,7 +37,7 @@ Open index.html in any browser, or use the live app and install it as a PWA.
 
 ## License
 
-MIT © Alexandru-Ionuț Chiuță (Alexio)
+Apache-2.0 © Alexandru-Ionuț Chiuță (Alexio)
 
 ## Support
 

@@ -37,7 +37,7 @@ Deschide index.html în orice browser sau folosește aplicația live și instale
 
 ## Licență
 
-MIT © Alexandru-Ionuț Chiuță (Alexio)
+Apache-2.0 © Alexandru-Ionuț Chiuță (Alexio)
 
 ## Susține
 

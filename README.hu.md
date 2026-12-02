@@ -37,7 +37,7 @@ Nyisd meg az index.html-t bármely böngészőben, vagy használd az élő alkal
 
 ## Licencia
 
-MIT © Alexandru-Ionuț Chiuță (Alexio)
+Apache-2.0 © Alexandru-Ionuț Chiuță (Alexio)
 
 ## Támogatás
 
