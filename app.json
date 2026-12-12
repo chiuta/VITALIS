@@ -4,7 +4,7 @@
   "name": "VITALIS",
   "version": "1.1.5",
   "updated": "2026-12-13",
-  "description": "VITALIS — private, offline health, longevity and biohacking companion: nine evidence-ranked pillars, calculators, lifestyle score, biomarker panel and daily ritual. Inspired by Biohacking360.",
+  "description": "VITALIS: companion offline pentru sănătate, longevitate și biohacking, într-un singur fișier: nouă piloni, calculatoare, scor de stil de viață și ritual zilnic.",
   "egress": [],
   "permissions": [
     "clipboard",
@@ -15,8 +15,8 @@
   "storageKeys": [
     "vitalis."
   ],
-  "sizeBytes": 686127,
-  "sha256": "7480798ee56a854fc2c110e8cf23a5f9946b4d90df1e24326a8905c1438cb05d",
+  "sizeBytes": 687696,
+  "sha256": "cdc223161fbf06183c9a9f3386a892e9c655510e4a57381ccdc9294158c5cecc",
   "csp": {
     "present": true,
     "directives": {
