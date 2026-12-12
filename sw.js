@@ -11,8 +11,14 @@ self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET' || new URL(r.url).origin !== self.location.origin) return;
   if (r.mode === 'navigate') {
-    e.respondWith(fetch(r).then(res => { const cp = res.clone(); caches.open(V).then(c => c.put('index.html', cp)); return res; })
-      .catch(() => caches.match('index.html')));
+    // Doar pagina aplicației (rădăcina sau index.html), primită cu 200 de la aceeași origine și fără redirecționare, intră în cache
+    // sub cheia 'index.html'. Altfel o navigare către o cale inexistentă (404) sau către o imagine ar înlocui copia offline a aplicației.
+    const p = new URL(r.url).pathname, root = new URL('./', self.location).pathname;
+    const isApp = p === root || p === root + 'index.html';
+    e.respondWith(fetch(r).then(res => {
+      if (isApp && res.status === 200 && res.type === 'basic' && !res.redirected) { const cp = res.clone(); caches.open(V).then(c => c.put('index.html', cp)); }
+      return res;
+    }).catch(() => caches.match('index.html')));
     return;
   }
   e.respondWith(caches.match(r).then(hit => hit || fetch(r).then(res => {
