@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.5 — 2026-12-13
+
+Audit adversarial (13 decembrie 2026):
+
+- Reparat: aplicația nu mai pornea deloc. Scriptul principal fusese modificat la relicențiere (2 decembrie) fără recalcularea hash-ului din Content-Security-Policy, așa că browserul îl bloca; pagina rămânea fără conținut, fără limbi și fără calculatoare. Hash-ul a fost refăcut, iar testul `tests/app.test.mjs` trece din nou.
+- Securitate: service worker-ul nu mai pune în cache, sub cheia paginii, răspunsul oricărei navigări. Înainte, deschiderea unui link către o cale inexistentă (404) sau către o imagine înlocuia copia offline a aplicației cu acel răspuns. Acum intră în cache doar pagina aplicației, primită cu 200, de la aceeași origine, fără redirecționare.
+- SEO: titlu descriptiv și descriere în română, `canonical`, Open Graph și Twitter, JSON-LD `WebApplication`, `meta referrer`, `robots.txt`, `sitemap.xml`.
+
 ## 1.1.4 — 2026-11-30
 
 fff-kit 1.8.2 + fff-texturi 1.2.0: bara de distribuire strânsă implicit pe orice ecran; «Buy Me a Coffee» apare după câteva minute de utilizare activă, fără să acopere alte elemente; contrast garantat (WCAG) pentru textul de pe texturile fractale.
