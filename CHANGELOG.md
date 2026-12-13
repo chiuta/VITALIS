@@ -1,5 +1,12 @@
 # Changelog
 
+## Neversionat — 2026-12-13 (remedieri P0)
+
+- Avertisment medical vizibil în partea de sus a paginii, în toate cele 8 limbi (inclusiv „revizie medicală necesară”: conținutul nu a fost verificat de un specialist; urgență: 112).
+- Eliminate linkurile comerciale către biohacking360.com (butoanele „Cumpără bilete” și „Site oficial”), în acord cu principiul trade-free; sursa rămâne menționată ca text.
+- Atenuate formulările promisiv-comerciale (titluri de rezultate, descrieri expo) în toate limbile.
+- Hash-urile CSP/integritate recalculate.
+
 ## 1.1.5 — 2026-12-13
 
 Audit adversarial (13 decembrie 2026):
