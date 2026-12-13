@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0 — 2026-12-13
+
+- Nou: calculatorul de energie afișează acum și IMC (cu stare) și un necesar orientativ de apă (30–35 ml/kg).
+- Nou: cronometrul de post afișează ora la care se atinge obiectivul (sau „obiectiv atins”).
+- Accesibilitate: rezultatele calculatoarelor sunt regiuni `aria-live="polite"`, deci cititoarele de ecran anunță valorile recalculate.
+- Texte noi în toate cele 8 limbi (`o.bmi`, `o.water`, `fa.end`, `fa.done`).
+- Teste: `tests/calc.test.mjs` (IMC, apă, ora de final, paritate i18n).
+
 ## 1.1.5 — 2026-12-13
 
 Audit adversarial (13 decembrie 2026):

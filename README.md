@@ -4,7 +4,7 @@
 
 Health, longevity and biohacking companion — single-file, offline, trade-free.
 
-Version: 1.0.1 · Last updated: 2026-11-22
+Version: 1.2.0 · Last updated: 2026-12-13
 
 **Live app:** https://chiuta.github.io/vitalis/
 
@@ -16,7 +16,7 @@ Version: 1.0.1 · Last updated: 2026-11-22
 
 - Nine evidence-ranked pillars with first moves and common pitfalls
 - Event companion for BioHacking360 (unofficial)
-- Calculators: HOMA-IR, TyG index, waist-to-height, Mifflin-St Jeor, heart-rate zones, sleep cycles, protein targets
+- Calculators: HOMA-IR, TyG index, waist-to-height, Mifflin-St Jeor, BMI, indicative daily water, heart-rate zones, sleep cycles, protein targets
 - Fasting timer and breathing pacer
 - 360 score with radar chart
 - Biomarker reference ranges
