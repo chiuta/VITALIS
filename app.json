@@ -15,8 +15,8 @@
   "storageKeys": [
     "vitalis."
   ],
-  "sizeBytes": 693143,
-  "sha256": "46596f5bad7026a84812f82f5394155d422ff2cf0be85b4b95b3a08841461d74",
+  "sizeBytes": 722547,
+  "sha256": "ecf70f572c50336b8259de9c90b998d0f4f73db76b00420e9faef6643c4c6d47",
   "csp": {
     "present": true,
     "directives": {
@@ -59,11 +59,12 @@
       "a11y",
       "share",
       "label",
+      "quality",
       "bundle"
     ]
   },
   "kit": {
-    "version": "1.8.2",
+    "version": "1.8.3",
     "modules": [
       "core",
       "store",
@@ -72,6 +73,7 @@
       "a11y",
       "share",
       "label",
+      "quality",
       "bundle"
     ]
   },
