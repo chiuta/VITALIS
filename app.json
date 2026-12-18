@@ -15,8 +15,8 @@
   "storageKeys": [
     "vitalis."
   ],
-  "sizeBytes": 722547,
-  "sha256": "ecf70f572c50336b8259de9c90b998d0f4f73db76b00420e9faef6643c4c6d47",
+  "sizeBytes": 722734,
+  "sha256": "fd37df5716fc9820bfad478a1f5026893f28a167ca8faa6b08755a5efd8ad99e",
   "csp": {
     "present": true,
     "directives": {
@@ -77,5 +77,16 @@
       "bundle"
     ]
   },
-  "selfSerializing": false
+  "selfSerializing": false,
+  "quality": {
+    "scores": {
+      "perf": 70,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 92
+    },
+    "date": "2026-12-18",
+    "tool": "Lighthouse 12.8.2",
+    "note": "emulare mobil, rețea 4G încetinită, server local fără compresie"
+  }
 }
