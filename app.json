@@ -15,13 +15,13 @@
   "storageKeys": [
     "vitalis."
   ],
-  "sizeBytes": 725670,
-  "sha256": "abf916e08dbcacd860d618ac2a5d559f52d5c9767001869b9ebce4716791bdee",
+  "sizeBytes": 728108,
+  "sha256": "f58d022ac8444bafe5b0c93462661a62f8ea021ca9d1eac1e74fbaad8d44677a",
   "csp": {
     "present": true,
     "directives": {
       "default-src": "'none'",
-      "script-src": "sha256×5",
+      "script-src": "sha256×6",
       "style-src": "'unsafe-inline'",
       "img-src": "data: 'self'",
       "manifest-src": "'self'",
