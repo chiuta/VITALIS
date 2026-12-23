@@ -15,8 +15,8 @@
   "storageKeys": [
     "vitalis."
   ],
-  "sizeBytes": 728108,
-  "sha256": "f58d022ac8444bafe5b0c93462661a62f8ea021ca9d1eac1e74fbaad8d44677a",
+  "sizeBytes": 728101,
+  "sha256": "a345f08e842ab98d940302a72f3c68e4c4556075eeaa5935b70ae02891c5716a",
   "csp": {
     "present": true,
     "directives": {
