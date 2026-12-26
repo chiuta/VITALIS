@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0 — 2026-12-26
+
+- Actualizare automată v2: bara „Este disponibilă o versiune nouă” apare în cele 8 limbi ale interfeței, versiunea nouă se caută la deschidere și la revenirea în filă, iar orice republicare a paginii (nu doar schimbarea numărului de versiune) e detectată; pagina se reîncarcă doar după „Actualizează”.
+- fff-kit 1.8.3 (sursa din hub, reinjectată): modulul bundle — copiile de siguranță salvate sub un slug cu majuscule (18–23 decembrie 2026) sunt recunoscute și aduse la slugul curent, fără suprascriere.
+
 ## Neversionat — 2026-12-13 (remedieri P0)
 
 - Avertisment medical vizibil în partea de sus a paginii, în toate cele 8 limbi (inclusiv „revizie medicală necesară”: conținutul nu a fost verificat de un specialist; urgență: 112).
