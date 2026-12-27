@@ -2,8 +2,8 @@
   "schema": 1,
   "slug": "vitalis",
   "name": "VITALIS",
-  "version": "1.2.0",
-  "updated": "2026-12-26",
+  "version": "1.2.1",
+  "updated": "2026-12-27",
   "description": "VITALIS: companion offline pentru sănătate, longevitate și biohacking, într-un singur fișier: nouă piloni, calculatoare, scor de stil de viață și ritual zilnic.",
   "egress": [],
   "permissions": [
@@ -15,8 +15,8 @@
   "storageKeys": [
     "vitalis."
   ],
-  "sizeBytes": 730667,
-  "sha256": "d8cebcf131a8b6aa4b11d1a167ba52fc1a4c8d0e46dd80030d3d4aa03951808d",
+  "sizeBytes": 736797,
+  "sha256": "91bcd25a12c6601ed11022b40dfc238d93cd929915d9167b4b222fc000633e9f",
   "csp": {
     "present": true,
     "directives": {
@@ -64,7 +64,7 @@
     ]
   },
   "kit": {
-    "version": "1.8.3",
+    "version": "1.8.5",
     "modules": [
       "core",
       "store",

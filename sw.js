@@ -1,5 +1,5 @@
 /* VITALIS service worker — offline cache. Network-first for the page (always fresh when online), cache-first for static files. */
-const V = 'vitalis-1.2.0-kit.uc268a41f';
+const V = 'vitalis-1.2.1-kit.uc268a41f';
 const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 /*fff-upd*/self.addEventListener('message',function(e){if(e.data&&(e.data==='SKIP_WAITING'||e.data.type==='SKIP_WAITING'))self.skipWaiting();});
 self.addEventListener('fetch',function(e){var u=new URL(e.request.url);if(e.request.method==='GET'&&u.origin===self.location.origin&&u.pathname.endsWith('/version.json')){e.stopImmediatePropagation();e.respondWith(fetch(e.request,{cache:'no-store'}));}});
