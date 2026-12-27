@@ -5004,7 +5004,7 @@ html.fff-no-flexgap .fff-share>*+*,html.fff-no-flexgap .fff-share-list>*+*{margi
 <meta name="application-version" content="1.2.0">
 <meta name="last-updated" content="2026-12-26">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RB0/yUMidIgW8D0CgMVzwQ9hppG/jN+UN/9BaLGlHIY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-J0Mwx/zCuTuD57IN7TT+9YBljU02xEnVKcx1f0MGCqs=' 'sha256-RduVfNvn8X++enIwa97F7KtE2LCwOzs7NV+fudvA+6E=' 'sha256-/uthcOP3wVnrQcvRoDdQadxKvl64acaNbHhZt6f//f0=' 'sha256-oYISwcu9ke0o6TuUMNjPJxQw8w6LC6/kQwqsZ5NKdh0='; style-src 'unsafe-inline'; img-src data: 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RB0/yUMidIgW8D0CgMVzwQ9hppG/jN+UN/9BaLGlHIY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-J0Mwx/zCuTuD57IN7TT+9YBljU02xEnVKcx1f0MGCqs=' 'sha256-RduVfNvn8X++enIwa97F7KtE2LCwOzs7NV+fudvA+6E=' 'sha256-AqW9l4qJTJP/7crlPFUk1NuLqBgtjpVIOYn4LIxjYN4=' 'sha256-oYISwcu9ke0o6TuUMNjPJxQw8w6LC6/kQwqsZ5NKdh0='; style-src 'unsafe-inline'; img-src data: 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <title>VITALIS</title>
 <meta name="description" content="VITALIS: companion offline pentru sănătate, longevitate și biohacking, într-un singur fișier: nouă piloni, calculatoare, scor de stil de viață și ritual zilnic.">
 <link rel="canonical" href="https://vitalis.chiuta.ro/">
@@ -5425,6 +5425,8 @@ const LABS=[
  {id:'tsh',u:'mIU/L',r:'0.4–4.0',f:v=>v<0.4?'flag':v<=4?'ok':v<=10?'watch':'flag'},
  {id:'alt',u:'U/L',r:'≤ 40',f:v=>v<=40?'ok':v<=80?'watch':'flag'},
  {id:'rhr',u:'bpm',r:'50–75',f:v=>v<40?'flag':v<50?'watch':v<=75?'ok':v<=100?'watch':'flag'}];
+/* limite plauzibile în unitatea afișată: în afara lor e probabil altă unitate */
+const LABLIM={glu:[20,1500],a1c:[3,20],tg:[20,10000],hdl:[10,200],ldl:[15,600],apob:[20,400],vitd:[3,300]};
 const QIDS=PILLARS.flatMap(p=>[p.id+'.1',p.id+'.2']);
 const EVENT_START=Date.UTC(2026,10,14,7,0,0),EVENT_END=Date.UTC(2026,10,14,13,0,0);
 const EXPORT_KEYS=['lang','theme','probs','agenda','prep','fast','qa','qhist','labs','labsex','ritual'];
@@ -5660,14 +5662,14 @@ $('#qgo').addEventListener('click',()=>{
 
 /* ---------- labs ---------- */
 let labv=load('labs',{}),labsex=load('labsex','m');
-function labStatus(L){const raw=labv[L.id];if(raw==null||raw==='')return null;const v=parseFloat(raw);return(isFinite(v)&&v>0)?L.f(v,labsex):null}
+function labStatus(L){const raw=labv[L.id];if(raw==null||raw==='')return null;const v=parseFloat(raw);if(!(isFinite(v)&&v>0))return null;const R=LABLIM[L.id];return R&&(v<R[0]||v>R[1])?'unit':L.f(v,labsex)}
 function renderLabs(){ var $c1;
   $('#lb-sex').value=labsex;
   $('#labs').innerHTML=LABS.map(L=>`<div class="lb"><div><b>${esc(t('l.'+L.id))}</b><small>${esc(t('lb.rng'))}: ${esc(L.r)} ${esc(L.u)}</small></div><div class="inp"><input type="number" step="any" min="0" inputmode="decimal" autocomplete="off" data-lab="${L.id}" value="${esc((($c1 = labv[L.id]) != null ? $c1 : ''))}" aria-label="${esc(t('l.'+L.id))}"><em>${esc(L.u)}</em></div><div id="lbs-${L.id}"></div></div>`).join('');
   LABS.forEach(labPill);labSum();
 }
-function labPill(L){const s=labStatus(L),e=$('#lbs-'+L.id);if(e)e.innerHTML=s?`<span class="pill ${s}">${esc(t('st.'+s))}</span>`:''}
-function labSum(){const c={ok:0,watch:0,flag:0};LABS.forEach(L=>{const s=labStatus(L);if(s)c[s]++});$('#lb-sum').textContent=(c.ok+c.watch+c.flag)?t('lb.sum',c.ok,c.watch,c.flag):''}
+function labPill(L){const s=labStatus(L),e=$('#lbs-'+L.id);if(e)e.innerHTML=s?s==='unit'?`<span class="pill flag">⚠ ${esc(L.u)}?</span>`:`<span class="pill ${s}">${esc(t('st.'+s))}</span>`:''}
+function labSum(){const c={ok:0,watch:0,flag:0};LABS.forEach(L=>{const s=labStatus(L);if(s&&s!=='unit')c[s]++});$('#lb-sum').textContent=(c.ok+c.watch+c.flag)?t('lb.sum',c.ok,c.watch,c.flag):''}
 document.addEventListener('input',e=>{
   const l=e.target.closest('[data-lab]');if(!l)return;const L=LABS.find(x=>x.id===l.dataset.lab);if(!L)return;
   const v=parseFloat(l.value);labv[L.id]=(isFinite(v)&&v>0&&v<1e7)?String(v):'';
@@ -5676,7 +5678,7 @@ document.addEventListener('input',e=>{
 });
 $('#lb-sex').addEventListener('change',e=>{labsex=e.target.value==='f'?'f':'m';store.s('labsex',labsex);LABS.forEach(labPill);labSum()});
 $('#lb-copy').addEventListener('click',async()=>{
-  const lines=LABS.filter(L=>labStatus(L)).map(L=>`${t('l.'+L.id)}: ${labv[L.id]} ${L.u} — ${t('st.'+labStatus(L))} (${L.r})`);
+  const lines=LABS.filter(L=>{const s=labStatus(L);return s&&s!=='unit'}).map(L=>`${t('l.'+L.id)}: ${labv[L.id]} ${L.u} — ${t('st.'+labStatus(L))} (${L.r})`);
   const txt='VITALIS · '+new Date().toLocaleDateString(lang)+'\n'+lines.join('\n');
   try{await navigator.clipboard.writeText(txt)}catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(_){}ta.remove()}
   const b=$('#lb-copy');b.textContent=t('lb.copied');setTimeout(()=>b.textContent=t('lb.copy'),1500);
@@ -5735,7 +5737,7 @@ $('#lang').innerHTML=Object.entries(LANGS).map(([k,v])=>`<option value="${k}">${
 $('#lang').addEventListener('change',e=>{if(!has(LANGS,e.target.value))return;lang=e.target.value;store.s('lang',lang);renderAll()});
 
 $('#exp').addEventListener('click',()=>{
-  const o={};EXPORT_KEYS.forEach(k=>{const v=SAN[k](store.g(k,undefined));if(v!=null)o[k]=v});
+  const o={};EXPORT_KEYS.filter(k=>store.g(k,undefined)!==undefined).forEach(k=>{const v=SAN[k](store.g(k,undefined));if(v!=null)o[k]=v});
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'VITALIS',v:1,version:VERSION,exported:new Date().toISOString(),data:o},null,1)],{type:'application/json'}));
   a.download='vitalis-data-'+dkey(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 });
@@ -5744,8 +5746,11 @@ $('#impf').addEventListener('change',e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
   if(f.size>1048576){FFF.dialog.alert(t('ft.imp.big'));return}
   const r=new FileReader();
-  r.onload=()=>{try{const j=JSON.parse(r.result);if(!isObj(j)||j.app!=='VITALIS'||!isObj(j.data))throw 0;
-    EXPORT_KEYS.forEach(k=>{if(has(j.data,k)){const v=SAN[k](j.data[k]);if(v!=null)store.s(k,v)}});FFF.dialog.alert(t('ft.imp.ok')).then(()=>location.reload())}catch(err){FFF.dialog.alert(t('ft.imp.err'))}};
+  r.onload=async()=>{try{const j=JSON.parse(r.result);if(!isObj(j)||j.app!=='VITALIS'||!isObj(j.data))throw 0;
+    const full=v=>v!=null&&(typeof v!=='object'||(Array.isArray(v)?v.length:Object.values(v).some(x=>x&&typeof x==='object'?Object.keys(x).length:x!=null)));
+    const next=EXPORT_KEYS.filter(k=>has(j.data,k)).map(k=>[k,SAN[k](j.data[k])]).filter(x=>full(x[1]));
+    if(!await FFF.dialog.confirm($('#imp').textContent.trim()+'? → '+next.map(x=>x[0]).join(', '),{danger:true}))return;
+    next.forEach(x=>store.s(x[0],x[1]));FFF.dialog.alert(t('ft.imp.ok')).then(()=>location.reload())}catch(err){FFF.dialog.alert(t('ft.imp.err'))}};
   r.onerror=()=>FFF.dialog.alert(t('ft.imp.err'));r.readAsText(f);
 });
 $('#rst').addEventListener('click',async()=>{if(!await FFF.dialog.confirm(t('ft.resetq'),{danger:true}))return;try{Object.keys(localStorage).filter(k=>k.startsWith('vitalis.')).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()});
